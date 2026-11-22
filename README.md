@@ -53,7 +53,7 @@ To update later: `git pull && ./install.sh`. If a file in `~/.claude` was edited
 
 At any point you can change direction: work stops, the new direction is repeated back to you, and only the affected parts are redesigned.
 
-Diagrams of who talks to whom, how two services agree a contract and who runs in each phase are in [`docs/team-map.md`](docs/team-map.md).
+Diagrams of who talks to whom, how two services agree a contract and the status a service moves through, and a table of who runs in each phase, are in [`docs/team-map.md`](docs/team-map.md). That page uses the skill's phase numbers, so steps 5 and 6 above are its phases 6 and 7.
 
 ## The agents
 
