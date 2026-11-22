@@ -1,6 +1,6 @@
 # How the Blueprint team works together
 
-The agents never talk to each other or to you. The orchestrator hands out every task, and what the team knows lives in the files under `docs/architecture/`.
+The agents never talk to each other or to you. The orchestrator hands out every task, and what the team knows lives in files: `docs/architecture/` and `docs/parked.md`.
 
 ## Who talks to whom
 
@@ -32,8 +32,10 @@ flowchart TB
   end
   subgraph record["Record"]
     sb["scribe"]
-    ls["lint script"]
-    rs["record script"]
+  end
+  subgraph scripts["Scripts, not agents"]
+    ls["lint script<br/>reads only"]
+    rs["record script<br/>sets status markers"]
   end
 
   orch <-->|"task, summary"| frame
@@ -41,13 +43,16 @@ flowchart TB
   orch <-->|"task, summary"| review
   orch <-->|"task, verdict"| judges
   orch <-->|"task, summary"| record
+  orch -->|"runs"| scripts
 
   files[("shared files<br/>docs/architecture/")]
   frame <-->|"reads, writes"| files
   design <-->|"reads, writes"| files
   review <-->|"reads, writes"| files
   record <-->|"reads, writes"| files
-  judges <-.->|"reads only"| files
+  scripts <-->|"reads, writes"| files
+  judges -.->|"reads only"| files
+  orch <-->|"its own files, the verdicts"| files
 
   classDef hub stroke:#2bb3e8,stroke-width:3px
   classDef store stroke:#a0683a,stroke-width:3px
@@ -58,11 +63,14 @@ flowchart TB
   style review stroke:#ff8a3d,stroke-width:2px
   style judges stroke:#e0383e,stroke-width:2px
   style record stroke:#ff4fa3,stroke-width:2px
+  style scripts stroke:#7a7f8c,stroke-width:2px
 ```
 
 Every arrow passes through the orchestrator or the shared files. No agent talks to another agent.
 
-The Copilot version has three decomposers, one per model family. Everything else is the same.
+- The orchestrator writes its own files (`STATE.md`, `requirements.md`, `APPROVAL.md`, `design.md`) and saves what the two judges return, because the judges cannot write.
+- It also runs two helpers that are not part of the team: an exploring agent in phase 0 when code exists, and a research agent for facts during phase 4.
+- The Copilot version draws the same map. Its differences, such as three decomposer agents on different model families and judges on another model, are listed in [`copilot/README.md`](../copilot/README.md).
 
 ## How two services agree a contract
 
@@ -76,9 +84,10 @@ sequenceDiagram
   A->>L: writes REQUEST
   O->>B: ANSWERING task
   B->>L: writes ACCEPT, MODIFY or REJECT
-  Note over O: lint: every REQUEST has a reply
+  Note over A,B: a MODIFY needs A's ACCEPT, a REJECT stays open
+  Note over O: lint: no REQUEST is left unsettled
   O->>L: sets the status line to AGREED
-  Note over A,B: at most "runs" rounds (default 2), then both sign DEFERRED
+  Note over A,B: a REQUEST still open after "runs" rounds (default 2): both sign DEFERRED
 ```
 
 Two service owners agree a contract without speaking: each writes in the same contract log. The orchestrator decides who goes next.
@@ -97,25 +106,31 @@ stateDiagram-v2
   Ready --> Ready: BLOCKED, fix
   Ready --> CREATED: gatekeeper says CREATE
   Ready --> REJECTED: rejected
+  JOINED --> REJECTED: direction change
+  CREATED --> REJECTED: direction change
 ```
 
-A service is CREATED only after its ADR is saved and the gatekeeper says CREATE. BLOCKED loops until it is fixed or rejected.
+A service is CREATED only after its ADR is saved and the gatekeeper says CREATE. A direction change can still reject a service that has no job left.
 
 ## Who runs in each phase
 
 | Agent | 1 Frame | 2 Requirements | 3 Service map | 4 Services join | 4b Approval gate | 6 Software design | 7 Final review | When needed |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|---|
-| `product-framer` | ● | | | | | | | direction change |
-| `scout` | | ● | | | | | | direction change |
+| `product-framer` | ● | | | | | | | direction change, amendment |
+| `scout` | | ● | | | | | | direction change, new territory |
 | `decomposer` | | | ● | | | | | |
-| `architecture-agent` | | | ● | ● | | | | amendment |
-| `service-owner` | | | | ● | | ● | | amendment |
+| `architecture-agent` | | | ● | ● | | | | amendment, refactor, direction change, flow decision |
+| `service-owner` | | | | ● | | ● | | amendment, refactor, direction change, flow decision |
 | `compliance-reviewer` | | | ● | | ● | | ● | |
 | `cost-analyst` | | | ● | | ● | | ● | |
 | `operator-advocate` | | | ● | | ● | | ● | |
 | outside reviewer | | | | | ● | | | |
-| `gatekeeper` | | ● | | ● | ● | | ● | |
+| `gatekeeper` | | ● | | ● | ● | | ● | gate check after an amendment, scope check per slice |
 | `refactor-reviewer` | | | | | | | | refactor session |
-| `scribe` | | | | | | | | after the record changes |
+| `scribe` | ● | ● | ● | ● | ● | ● | ● | whenever open items, the decision log or risks change |
 
-The main flow runs left to right. Phase 5, the refactor session, runs only when a boundary or an owner changes.
+The main flow runs left to right. Phase 5, the refactor session, is a side path that runs whenever a refactor is proposed.
+
+- The phase numbers are the skill's. The README's step table counts what you see, so its steps 5 and 6 are phases 6 and 7 here.
+- The scribe audits `STATE.md` at every checkpoint, which is why it appears in every phase.
+- With `scale=personal`, `cost-analyst` and `operator-advocate` do not run.
