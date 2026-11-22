@@ -122,7 +122,8 @@ docs/architecture/
   adr/        0001-....md  (one per decision)
   contracts/  <service-a>--<service-b>.md  (agreement logs)
   services/<name>/  charter.md, contracts.md, decisions.md, model.md, qa.md, implementation.md
-  reviews/    compliance, cost, operator (map, gate, final), lint.md
+  reviews/    compliance, cost, operator (map, gate, final), lint.md,
+              gatekeeper-<check>.md, refactor-<topic>.md  (the two read-only agents' verdicts)
 docs/parked.md            (ideas left out of scope, one line each)
 ```
 
