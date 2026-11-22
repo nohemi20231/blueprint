@@ -53,6 +53,8 @@ To update later: `git pull && ./install.sh`. If a file in `~/.claude` was edited
 
 At any point you can change direction: work stops, the new direction is repeated back to you, and only the affected parts are redesigned.
 
+Diagrams of who talks to whom, how two services agree a contract and who runs in each phase are in [`docs/team-map.md`](docs/team-map.md).
+
 ## The agents
 
 | Agent | Role | Model |
@@ -130,6 +132,7 @@ docs/parked.md            (ideas left out of scope, one line each)
 | `skills/blueprint/` | The orchestrator, its templates and the lint script |
 | `skills/design-rulebook/` | The shared rules |
 | `hooks/` | The no-code lock and an example project setting |
+| `docs/` | `team-map.md`: diagrams of how the team works together |
 | `copilot/` | The GitHub Copilot version: plugin, 13 agents, skills, gate hook and its tests. Mostly generated, see below |
 | `scripts/` | `build-copilot.py` (generates `copilot/`) and `check.sh` (all tests) |
 | `tests/` | Tests for the lint script and the installer |
