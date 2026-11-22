@@ -2,6 +2,16 @@
 
 Each version came from a lesson in a real design session.
 
+## 2.7.2 - Verdict files
+Skill text only; the kit and the agents are unchanged, so a record made with 2.7 needs nothing.
+
+| Change | Why |
+|---|---|
+| The gatekeeper's and the refactor reviewer's verdicts each have a file, `reviews/gatekeeper-<check>.md` and `reviews/refactor-<topic>.md`. The orchestrator writes it, unchanged, before it acts on the verdict | Both agents are read-only, and the skill said "you save what they return" without a path: one gate verdict was saved under a name the orchestrator made up, and a verdict that is only in the chat does not survive a resume |
+| The scribe reads a creation check's carry-forward items from the verdict file | The orchestrator is the router, not the relay: other agents get the path, not a pasted verdict |
+
+Not verified in a real design yet.
+
 ## 2.7.1 - Checkpoint page
 Skill text only; the kit and the agents are unchanged, so a record made with 2.7 needs nothing.
 

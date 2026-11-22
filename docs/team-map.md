@@ -68,7 +68,7 @@ flowchart TB
 
 Every arrow passes through the orchestrator or the shared files. No agent talks to another agent.
 
-- The orchestrator writes its own files, such as `STATE.md`, `requirements.md`, `APPROVAL.md` and `design.md`, and saves what the two judges return, because the judges cannot write.
+- The orchestrator writes its own files, such as `STATE.md`, `requirements.md`, `APPROVAL.md` and `design.md`, and saves what the two judges return to `reviews/gatekeeper-<check>.md` and `reviews/refactor-<topic>.md`, because the judges cannot write.
 - Three of the agents it runs are not part of the team: the outside reviewer at the approval gate, an exploring agent in phase 0 when code exists, and a research agent for facts during phase 4.
 - The Copilot version draws the same map. Its differences, such as three decomposer agents on different model families and judges on another model, are listed in [`copilot/README.md`](../copilot/README.md).
 
