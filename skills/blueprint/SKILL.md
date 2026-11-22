@@ -48,15 +48,14 @@ All agents preload `design-rulebook`. If `docs/architecture/rulebook.md` exists,
 - **Every requirement has exactly one owning service.**
 
 ## Checkpoint page (optional)
-A checkpoint that goes to the user can also be shown as one page of its diagrams. Build it only when the `pr-design-map` skill is installed, as that skill's **design page** (its "Design page" section says how), once per checkpoint and never per step:
-- **Facts:** `design-facts.sh <repo> "Checkpoint <n>, <title>"`. The app is the product's name from the brief.
-- **Sections, drawn from the saved diagram files and never from memory:** the architecture as `modules` (the services are the modules, one edge per link), or as `hub` when one service sits between the others; each flow the user must decide as a `sequence`; the decisions themselves as a `proposal` (options, comparison, the recommended one marked); at Checkpoint 5 each service's model as `tree` and `lifecycle`. Every diagram carries its caption.
-- **Confirmed, agent decision, pending (U4):** say which in each element's `sub`, one color each, and list the three in `legend`.
-- **Build it outside the repository** (a temp folder), so the record stays small. Publish the page when the session can publish artifacts; otherwise give the user the path of `index.html` to open.
-- **A later checkpoint updates the same page:** rewrite only the sections whose diagram files changed.
-- The Mermaid files stay the record (T6) and the page is a view of them. An answer or an approval still has to be typed in the chat.
+When the `pr-design-map` skill is installed and has `scripts/design-facts.sh`, also build each checkpoint that goes to the user as one page, that skill's **design page** (its "Design page" section says how), unless the user says not to. The page is in addition: the checkpoint in chat still opens with the diagrams (U4), with the page's link or path on its first line. Build it once per checkpoint, never per step.
+- **One page per design.** Its data is `docs/architecture/page/map.json`, written by you and kept with the record, so a later checkpoint or a new session updates the same page: rewrite only the sections whose diagram files changed. Each section's `files` names the diagram files it was drawn from.
+- **Facts and build, outside the project.** In a temp folder: `design-facts.sh <project> "<checkpoint>" <temp>/files.json`, then `build.sh <temp>/out <temp>/files.json docs/architecture/page/map.json`. `<checkpoint>` is the checkpoint's heading in this skill ("Checkpoint 2 - Service map", "Architecture approval"). The app is the product's name, or the project folder's name until the brief has one. Fix what a build warning names and build again.
+- **Sections, drawn from the saved diagram files and never from memory:** the user flow and each cross-service flow as a `sequence`, one per option when the user must choose; the architecture as `modules` (the services are the modules, one edge per link), or as `hub` when one service sits between the others; the options of a decision as `tiles`, the recommended one marked, with a `table` comparing them; a refactor or a new map as the architecture after it, with a `table` of what stays, changes and goes; at Checkpoint 5 each service's model as `tree` and `lifecycle`. A diagram's caption is its "Plainly" line, 30 words at most. The confirmed / agent decision / pending marks (U4) go in a `table` under the diagram.
+- **Publish** the built `index.html` when the session can publish artifacts, to the same page as the checkpoint before; otherwise give the user its path.
+- The Mermaid files stay the record (T6). A comment on the page is a user answer: send it to the diagram's owner, then build again. An approval still has to be typed in the chat.
 
-Without `pr-design-map`, show the Mermaid diagrams as before.
+Without `pr-design-map`: when the session can publish artifacts, publish one page of the Mermaid diagrams, as before.
 
 ## Hard lock (optional, recommended)
 `~/.claude/hooks/no-code-before-approval.sh` blocks creating or editing any file outside `docs/`, `CLAUDE.md`, `AGENTS.md`, `README.md` and `RESUME.md` while the project has `docs/architecture/` and no `APPROVAL.md` with **Status:** APPROVED. Writing `APPROVAL.md` itself always asks the user to confirm, so only the user can unlock coding: when you write it after an approval, tell the user to expect that prompt. Before approval the project's `.claude/settings.json` can be created once and not edited, so no agent can switch the lock off; the rest of `.claude/` counts as code. It does not watch shell commands, so G1 still applies to them.
@@ -113,6 +112,7 @@ With one decomposer there is no cross-strategy agreement, so the architecture ag
 - `diagrams/architecture.md`, `diagrams/sequences/<flow>.md` (kit/templates/diagrams.md) - the architecture agent
 - `APPROVAL.md` (kit/templates/approval.md) - written only by you, quoting the user's exact approval
 - `design.md` - final design with the gatekeeper's 3-minute summary on top, written by you
+- `page/map.json` - the data of the checkpoint page (see Checkpoint page), written by you
 
 Outside it: `docs/parked.md` - one line per parked scope item (SC-1), written by you.
 

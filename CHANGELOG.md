@@ -7,8 +7,9 @@ Skill text only; the kit and the agents are unchanged, so a record made with 2.7
 
 | Change | Why |
 |---|---|
-| A checkpoint can be shown as one page, built as the `pr-design-map` skill's design page when that skill is installed: architecture as `modules` or `hub`, flows as `sequence`, decisions as `proposal`, a caption under every diagram | The skill said to publish "one diagrams page" and gave no rule for what it shows or how it looks, so every page came out different |
-| The page is built outside the repository, published when the session can publish and otherwise saved for the user to open | A page inside `docs/architecture/` would grow the record every agent call pays for; a saved file also works where nothing can be published |
+| With the `pr-design-map` skill installed, each checkpoint is also built as one page, that skill's design page: flows as `sequence`, the architecture as `modules` or `hub`, the options of a decision as `tiles` with a comparison `table`, a caption under every diagram | The skill said to publish "one diagrams page" and gave no rule for what it shows or how it looks, so every page came out different |
+| The page's data is `docs/architecture/page/map.json`; the page itself is built outside the project, published when the session can publish and otherwise saved for the user to open | The data is small and has to survive a new session; the built page is large, and a record every agent call pays for should not hold it |
+| Without `pr-design-map` nothing changes: a session that can publish still publishes one page of the Mermaid diagrams | The page is an addition, not a new requirement |
 
 Not verified in a real design yet.
 
