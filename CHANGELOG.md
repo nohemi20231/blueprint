@@ -2,6 +2,16 @@
 
 Each version came from a lesson in a real design session.
 
+## 2.7.1 - Checkpoint page
+Skill text only; the kit and the agents are unchanged, so a record made with 2.7 needs nothing.
+
+| Change | Why |
+|---|---|
+| A checkpoint can be shown as one page, built as the `pr-design-map` skill's design page when that skill is installed: architecture as `modules` or `hub`, flows as `sequence`, decisions as `proposal`, a caption under every diagram | The skill said to publish "one diagrams page" and gave no rule for what it shows or how it looks, so every page came out different |
+| The page is built outside the repository, published when the session can publish and otherwise saved for the user to open | A page inside `docs/architecture/` would grow the record every agent call pays for; a saved file also works where nothing can be published |
+
+Not verified in a real design yet.
+
 ## 2.7 - Lessons from two approval gates
 Each row comes from mining the sessions of a real design at its approval gate, before and after 2.6.
 
