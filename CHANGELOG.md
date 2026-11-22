@@ -2,6 +2,17 @@
 
 Each version came from a lesson in a real design session.
 
+## 2.7.1 - Checkpoint page
+Skill text only; the kit and the agents are unchanged, so a record made with 2.7 needs nothing.
+
+| Change | Why |
+|---|---|
+| With the `pr-design-map` skill installed, each checkpoint is also built as one page, that skill's design page: flows as `sequence`, the architecture as `modules` or `hub`, the options of a decision as `tiles` with a comparison `table`, a caption under every diagram | The skill said to publish "one diagrams page" and gave no rule for what it shows or how it looks, so every page came out different |
+| The page's data is `docs/architecture/page/map.json`; the page itself is built outside the project, published when the session can publish and otherwise saved for the user to open | The data is small and has to survive a new session; the built page is large, and a record every agent call pays for should not hold it |
+| Without `pr-design-map` nothing changes: a session that can publish still publishes one page of the Mermaid diagrams | The page is an addition, not a new requirement |
+
+Not verified in a real design yet.
+
 ## 2.7 - Lessons from two approval gates
 Each row comes from mining the sessions of a real design at its approval gate, before and after 2.6.
 

@@ -55,6 +55,8 @@ At any point you can change direction: work stops, the new direction is repeated
 
 Diagrams of who talks to whom, how two services agree a contract and the status a service moves through, and a table of who runs in each phase, are in [`docs/team-map.md`](docs/team-map.md). That page uses the skill's phase numbers, so steps 5 and 6 above are its phases 6 and 7.
 
+With the `pr-design-map` skill installed, each checkpoint is also built as one page of its diagrams: published when the session can publish, otherwise saved for you to open.
+
 ## The agents
 
 | Agent | Role | Model |
