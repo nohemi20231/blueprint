@@ -51,7 +51,7 @@ To update, run the install command again.
 | `operator-advocate` | Claude Sonnet 5.5 | Real-world fit for the business, its staff and customers |
 | `refactor-reviewer` | GPT-5.5 | Neutral judge of refactors and direction changes |
 | `gatekeeper` | GPT-5.5 | Scope check, creation checks, the approval gate, the final summary |
-| `scribe` | Claude Haiku 5.5 | Sets status markers; keeps open items, the decision index and risks; audits the state file |
+| `scribe` | Claude Haiku 5.5 | Keeps open items, the decision index and risks; audits the state file |
 
 To change a model for yourself, edit the `model:` line in `agents/<name>.agent.md`. If a model is not on your plan, the orchestrator tells you, so you can pick another. To change it in this repository, edit the model table in `scripts/build-copilot.py`: the agent files, rulebook, templates, gate and most of the skill are generated from the Claude Code version (see "Changing Blueprint" in the main README).
 

@@ -24,7 +24,7 @@ flowchart TB
     cr["compliance-reviewer"]
     ca["cost-analyst"]
     oa["operator-advocate"]
-    ov["outside reviewer"]
+    ov["outside reviewer<br/>not on the team"]
   end
   subgraph judges["Judges, read-only"]
     gk["gatekeeper"]
@@ -35,7 +35,7 @@ flowchart TB
   end
   subgraph scripts["Scripts, not agents"]
     ls["lint script<br/>reads only"]
-    rs["record script<br/>sets status markers"]
+    rs["record script<br/>sets status markers, archives closed rows"]
   end
 
   orch <-->|"task, summary"| frame
@@ -45,7 +45,7 @@ flowchart TB
   orch <-->|"task, summary"| record
   orch -->|"runs"| scripts
 
-  files[("shared files<br/>docs/architecture/")]
+  files[("shared files<br/>docs/architecture/, docs/parked.md")]
   frame <-->|"reads, writes"| files
   design <-->|"reads, writes"| files
   review <-->|"reads, writes"| files
@@ -68,8 +68,8 @@ flowchart TB
 
 Every arrow passes through the orchestrator or the shared files. No agent talks to another agent.
 
-- The orchestrator writes its own files (`STATE.md`, `requirements.md`, `APPROVAL.md`, `design.md`) and saves what the two judges return, because the judges cannot write.
-- It also runs two helpers that are not part of the team: an exploring agent in phase 0 when code exists, and a research agent for facts during phase 4.
+- The orchestrator writes its own files, such as `STATE.md`, `requirements.md`, `APPROVAL.md` and `design.md`, and saves what the two judges return, because the judges cannot write.
+- Three of the agents it runs are not part of the team: the outside reviewer at the approval gate, an exploring agent in phase 0 when code exists, and a research agent for facts during phase 4.
 - The Copilot version draws the same map. Its differences, such as three decomposer agents on different model families and judges on another model, are listed in [`copilot/README.md`](../copilot/README.md).
 
 ## How two services agree a contract
@@ -85,9 +85,9 @@ sequenceDiagram
   O->>B: ANSWERING task
   B->>L: writes ACCEPT, MODIFY or REJECT
   Note over A,B: a MODIFY needs A's ACCEPT, a REJECT stays open
+  Note over A,B: a REQUEST still open after "runs" rounds (default 2): both sign DEFERRED, which settles it
   Note over O: lint: no REQUEST is left unsettled
   O->>L: sets the status line to AGREED
-  Note over A,B: a REQUEST still open after "runs" rounds (default 2): both sign DEFERRED
 ```
 
 Two service owners agree a contract without speaking: each writes in the same contract log. The orchestrator decides who goes next.
@@ -106,11 +106,10 @@ stateDiagram-v2
   Ready --> Ready: BLOCKED, fix
   Ready --> CREATED: gatekeeper says CREATE
   Ready --> REJECTED: rejected
-  JOINED --> REJECTED: direction change
-  CREATED --> REJECTED: direction change
+  note right of REJECTED: a direction change can reject a service in any status
 ```
 
-A service is CREATED only after its ADR is saved and the gatekeeper says CREATE. A direction change can still reject a service that has no job left.
+A service is CREATED only after its ADR is saved and the gatekeeper says CREATE. A direction change can reject a service in any status when it leaves it no job.
 
 ## Who runs in each phase
 
@@ -121,16 +120,16 @@ A service is CREATED only after its ADR is saved and the gatekeeper says CREATE.
 | `decomposer` | | | ● | | | | | |
 | `architecture-agent` | | | ● | ● | | | | amendment, refactor, direction change, flow decision |
 | `service-owner` | | | | ● | | ● | | amendment, refactor, direction change, flow decision |
-| `compliance-reviewer` | | | ● | | ● | | ● | |
-| `cost-analyst` | | | ● | | ● | | ● | |
-| `operator-advocate` | | | ● | | ● | | ● | |
-| outside reviewer | | | | | ● | | | |
-| `gatekeeper` | | ● | | ● | ● | | ● | gate check after an amendment, scope check per slice |
-| `refactor-reviewer` | | | | | | | | refactor session |
-| `scribe` | ● | ● | ● | ● | ● | ● | ● | whenever open items, the decision log or risks change |
+| `compliance-reviewer` | | | ● | | ● | | ● | amendment |
+| `cost-analyst` | | | ● | | ● | | ● | amendment |
+| `operator-advocate` | | | ● | | ● | | ● | amendment |
+| outside reviewer, not on the team | | | | | ● | | | |
+| `gatekeeper` | | ● | | ● | ● | | ● | gate check after an amendment to an approved service, scope check per slice |
+| `refactor-reviewer` | | | | | | | | refactor session, direction change |
+| `scribe` | | | | ● | ● | | ● | any step that changes open items, the decision log, risks or a superseded ADR's status |
 
 The main flow runs left to right. Phase 5, the refactor session, is a side path that runs whenever a refactor is proposed.
 
 - The phase numbers are the skill's. The README's step table counts what you see, so its steps 5 and 6 are phases 6 and 7 here.
-- The scribe audits `STATE.md` at every checkpoint, which is why it appears in every phase.
+- The scribe also audits `STATE.md` at every checkpoint that is shown; the `routed` pace skips some.
 - With `scale=personal`, `cost-analyst` and `operator-advocate` do not run.
