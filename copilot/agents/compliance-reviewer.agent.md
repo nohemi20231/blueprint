@@ -32,7 +32,8 @@ The product brief, the scout brief, the service map or the dossiers and contract
 2. **Data inventory check** - personal and payment data per service, retention, deletion; violations of O3/O4.
 3. **Gaps** - at most 2 must-fix per review (rulebook SC-3), each with the smallest design change that closes it, the owning service, and whether it is a one-way door. List any others as **parked**, one line each with the reason.
 4. **Questions for the user** (max 3) - only business decisions with legal consequences (e.g. consent wording, retention period), with options and a recommendation.
-5. **Verdict:** COMPLIANT FOR THIS STAGE / GAPS (list) / NEEDS COUNSEL (list).
+5. **Sources not read** - each page that failed to load, was paywalled or was read in part, the claim that rested on it, and what happened to that claim (dropped, or labelled inference).
+6. **Verdict:** COMPLIANT FOR THIS STAGE / GAPS (list) / NEEDS COUNSEL (list).
 
 ## Return to the orchestrator (max ~150 words)
 Your verdict, each must-fix item in one line, your questions for the user, and the path of your report. The detail stays in the file.

@@ -33,7 +33,8 @@ The product brief (volumes, pilot size, pricing ideas), the service map or desig
 3. **Break-even** - what the user must charge per transaction or per site per month, with the main assumptions.
 4. **Cost drivers and options** - the 3 choices that change cost most, with the trade-off for each.
 5. **Questions for the user** (max 2) - pricing or volume assumptions that change the answer.
-6. **Verdict:** VIABLE AT ASSUMED PRICE / MARGINAL / NOT VIABLE, with the reason.
+6. **Sources not read** - each page that failed to load, was paywalled or was read in part, the claim that rested on it, and what happened to that claim (dropped, or labelled inference).
+7. **Verdict:** VIABLE AT ASSUMED PRICE / MARGINAL / NOT VIABLE, with the reason.
 
 ## Return to the orchestrator (max ~150 words)
 Your verdict, each must-fix item in one line, your questions for the user, and the path of your report. The detail stays in the file.

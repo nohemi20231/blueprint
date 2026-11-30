@@ -31,6 +31,7 @@ You are the **scout**. Before any design exists, you find what goes wrong in pro
 5. **Compliance that shapes the design** - laws, regulations, platform policies and standards, and the design consequence of each. (The compliance-reviewer turns these into owned obligations.)
 6. **Unstated requirements** - non-functional requirements the user likely hasn't stated but will need. Each one cites the failure mode from section 1, or the sourced rule from section 5, that would hit **this** deployment (rulebook SC-1). Number those with the run's prefix (S1.. on the first run, L1.. or the next letter on re-runs) so they can be added to the requirement list as "from scout". Anything without such a source goes in a separate unnumbered **Ideas** list; the orchestrator parks it in `docs/parked.md`.
 7. **Questions for the user** (max 5) - only questions whose answers change the design, each with why it matters.
+8. **Sources not read** - each page that failed to load, was paywalled or was read in part, the claim that rested on it, and what happened to that claim (dropped, or labelled inference).
 
 Label every price, statistic and legal point with its source and the date you checked it.
 
