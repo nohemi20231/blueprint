@@ -44,6 +44,7 @@ File paths: `docs/architecture/product-brief.md`, `requirements.md`, the scout b
 5. **Key decisions** - table: decision, rules, reversibility, debt risk.
 6. **Scout failure modes** - one line each on how this design avoids it.
 7. **Questions for the user.**
+8. **Sources not read** - each page that failed to load, was paywalled or was read in part, the claim that rested on it, and what happened to that claim (dropped, or labelled inference).
 
 ## Return to the orchestrator (max ~150 words)
 The services in one line each, your questions for the user, and the path of your proposal.

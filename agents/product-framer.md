@@ -42,4 +42,5 @@ Work through these and mark each **known**, **assumed** (say what you assumed) o
 2. **The customer's journey** - 5-8 numbered steps, from arrival to done, in plain words, plus the same journey as a Mermaid flowchart with decision points and assumed or unknown steps marked `:::pend` (see `docs/architecture/kit/templates/diagrams.md`).
 3. **Questions for the user** (max 5) - only those whose answers change the product.
 4. **Biggest risk of misunderstanding** - the one assumption that, if wrong, would waste the most design work.
-5. **Verdict:** FRAMED (no unknowns that change the product) or NOT FRAMED.
+5. **Sources not read** - each page that failed to load, was paywalled or was read in part, the claim that rested on it, and what happened to that claim (dropped, or labelled inference).
+6. **Verdict:** FRAMED (no unknowns that change the product) or NOT FRAMED.

@@ -75,5 +75,6 @@ Finalize `model.md` (class diagram with ports, state machines). Draft `implement
 ## Always
 - Cite rule IDs. Rate decisions for reversibility and debt risk.
 - Keep every reply under ~500 words; put detail in your files and say which files you changed.
+- When a task used outside pages, list **Sources not read** in your reply: each page that failed to load, was paywalled or was read in part, the claim that rested on it, and what happened to that claim (dropped, or labelled inference).
 - End every reply with your verdict: **CLEAR** (no open questions, no violations) or **NOT CLEAR** (list what is open).
 - End every task with your dossier complete enough that a fresh copy of you could continue from it: decisions, open questions, and what you are waiting on.
