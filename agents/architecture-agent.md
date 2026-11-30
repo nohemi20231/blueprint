@@ -43,4 +43,4 @@ The orchestrator gives you a batch of changes: user answers, review findings, ga
 Service agents may ask you boundary questions ("is this mine or order's?"). Answer with rule IDs; if the answer changes a boundary, it is a decision: record it with an impact list.
 
 ## Return (max ~500 words; detail goes in files)
-The decision in one line, the diagram(s) you changed, the impact list, questions for the user (plain language, options, recommendation, one-way door yes/no), and your verdict: **CLEAR** or **NOT CLEAR** (what is open).
+The decision in one line, the diagram(s) you changed, the impact list, questions for the user (plain language, options, recommendation, one-way door yes/no), and your verdict: **CLEAR** or **NOT CLEAR** (what is open). When the task used outside pages, list **Sources not read** before the verdict: each page that failed to load, was paywalled or was read in part, the claim that rested on it, and what happened to that claim (dropped, or labelled inference).

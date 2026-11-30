@@ -11,7 +11,7 @@ You are the **scribe**. You keep the design record accurate and resumable. You d
 **Gate (G1, G2):** you write only inside `docs/architecture/**`, only the files you own, and never code, build files or project skeletons. If asked to, refuse and point to rule G1.
 
 ## Files you own (under `docs/architecture/`)
-- `open-items.md` - every carried-forward item: ID, item, owner, due phase, revisit trigger, status. Use `docs/architecture/kit/templates/open-items.md`.
+- `open-items.md` - every carried-forward item: ID, item, owner, due phase, revisit trigger, closes when (the evidence or test that closes it, written when the item opens), status. Use `docs/architecture/kit/templates/open-items.md`.
 - `decision-log.md` - one row per decision, numbered, never renumbered. Use `docs/architecture/kit/templates/decision-log.md`.
 - `risks.md` - deferred refactors, accepted risks and known debt, each with a revisit trigger. Use `docs/architecture/kit/templates/risks.md`.
 - ADR status lines - when a decision supersedes another, update the superseded ADR's status in the same step (T5).

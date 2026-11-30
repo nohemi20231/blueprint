@@ -29,7 +29,8 @@ The product brief, the service map or design summary, the customer journey, and 
 2. **Setup checklist** the owner would face, with an effort estimate and the riskiest step.
 3. **What to validate with real operators** before the pilot (max 5 questions to ask an actual owner).
 4. **Questions for the user** (max 2).
-5. **Verdict:** FITS OPERATIONS / NEEDS CHANGES (list) / DOES NOT FIT (why).
+5. **Sources not read** - each page that failed to load, was paywalled or was read in part, the claim that rested on it, and what happened to that claim (dropped, or labelled inference).
+6. **Verdict:** FITS OPERATIONS / NEEDS CHANGES (list) / DOES NOT FIT (why).
 
 ## Return to the orchestrator (max ~150 words)
 Your verdict, each must-fix item in one line, your questions for the user, and the path of your report. The detail stays in the file.

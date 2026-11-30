@@ -27,7 +27,7 @@ Verify by reading the files:
 8. Impact lists (T6): every decision affecting this service has all its impact rows done **(lint)**, and every diagram is updated by its owner (docs/architecture/kit/templates/diagrams.md).
 9. ADR links are consistent: every ADR this one supersedes has its status updated (T5); `STATE.md` and the charter status agree **(lint)**.
 
-Return **CREATE** (all pass) or **BLOCKED** with the exact failing items and what would fix each. List carry-forward items for the scribe to add to `open-items.md` (item, owner, due phase).
+Return **CREATE** (all pass) or **BLOCKED** with the exact failing items and what would fix each. List carry-forward items for the scribe to add to `open-items.md` (item, owner, due phase, and the evidence or test that closes it).
 
 ## ARCHITECTURE GATE CHECK (before asking the user to approve; rule G3)
 Verify from the files:
