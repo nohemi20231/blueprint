@@ -60,7 +60,7 @@ Every design agent applies these rules and cites the rule ID (e.g. "violates C2"
 - **SC-3. Review budget.** One review adds at most 2 must-fix items per slice or checkpoint. Everything else is parked with its reason.
 - **SC-4. Slice cap.** One PR, about 500 changed production lines (tests excluded), at most 5 technical defaults. Over the cap, cut to the part the user can use and park the rest; the cut is not a question for the user.
 - **SC-5. Next = most useful.** The next slice is the smallest change that adds something the user can do or notice. Open items ride along only when they are SC-1 sourced and touch the same code.
-- **SC-6. Process fits risk.** Default is the light loop: research, a one-screen proposal with a Source column, the gatekeeper's SCOPE CHECK, TDD, one QA pass, a PR, one line in the change log. Full process (agents, ADR, contract logs, decision-log rows, PR design map) only for a new module or service, a change to a contract between modules, or a new outside service. `STATE.md` stays one screen.
+- **SC-6. Process fits risk.** Default is the light loop: research, a one-screen proposal with a Source column, the gatekeeper's SCOPE CHECK, TDD, one QA pass, a PR with its design map, one line in the change log. Full process adds agents, an ADR, contract logs and decision-log rows, only for a new module or service, a change to a contract between modules, or a new outside service. `STATE.md` stays one screen.
 - **SC-7. Ask-list.** The user is asked only about: money (a new paid service, or more than $5/month added); anything hard to undo (deleting data, registrations, external accounts); something the user asked for that would exceed twice the slice cap; behaviour that texts or notifies the user more often, or changes what happens to their data. Everything else is decided, recorded in the PR, and seen at merge.
 - **SC-8. Use before more.** A new increment's design starts only after the previous increment has been in real use (default 7 days on the real channel), and its slices come from that use.
 - **SC-9. Cleanup and size.** Each PR reports production, test and doc line counts and open items. Flag docs growing faster than code, or open items rising three PRs in a row. Once per increment, park open items without a source and merge or delete stale docs.
@@ -68,7 +68,7 @@ Every design agent applies these rules and cites the rule ID (e.g. "violates C2"
 ## Debt & change
 - **T1.** Rate every decision: **two-way door** (cheap to change later) or **one-way door** (expensive: data ownership, public contracts, event schemas, a service split, tenancy model); and **debt risk** low / medium / high.
 - **T2.** One-way-door or high-debt decisions need evidence or the user's answer - never an assumption. If the information is missing, raise a question for the user instead of deciding.
-- **T3.** Refactor only when a rule is violated or measurable debt is reduced, and the benefit outweighs the cost and risk of the change.
+- **T3.** Refactor only for a concrete new ask the current design cannot take cheaply, or for a rule broken in the code or design the current change touches, and only when the benefit outweighs the cost and risk of the change. Clean-up of code a change already touches stays in that change and needs no refactor session.
 - **T4.** When the user is unsure, choose the safe, reversible default, record it as a default with a concrete revisit trigger in `open-items.md`, and continue. Never turn a default into a one-way-door decision without asking. A default never adds scope: an unanswered scope item is parked (SC-1).
 - **T5.** A decision that supersedes another names it explicitly ("Supersedes ADR NNNN in full / in part: ..."), and the superseded record's status is updated in the same step.
 - **T6.** Whoever decides, records and updates. The agent that makes a decision writes its record and updates every diagram and file **it owns** that the decision affects, in the same step. Every decision carries an **impact list**: the other owners affected, what changes for them, and which of their diagrams or files they must update. Each affected owner updates its own files; nobody edits another owner's files. A decision is complete only when every row of its impact list is done. The affected owner reports "impact row done"; the orchestrator then sets that row's Status cell, so the record itself shows what is still waiting.
@@ -76,19 +76,18 @@ Every design agent applies these rules and cites the rule ID (e.g. "violates C2"
 ## Interface Rubric (for I2)
 
 An interface is **justified** when at least one holds:
-1. Multiple implementations exist now or are realistically planned (two payment providers, SMS vs. WhatsApp).
-2. It is a port to the outside world - DB, external API, message broker, clock, storage, LLM/telephony provider - and the domain must stay independent of it.
+1. Multiple implementations exist now, in code or required by the current change (two payment providers, SMS vs. WhatsApp). A strategy, rule object or handler that replaces a conditional counts: each case is one implementation.
+2. It is a port to the outside world - DB, external API, message broker, clock, storage, LLM/telephony provider - and the domain must stay independent of it. `java.time.Clock` already is one: inject it, no wrapper.
 3. It inverts a dependency so domain code doesn't depend on an outer layer.
-4. It is a contract other services or teams code against (API clients, published event schemas).
-5. It is an extension point others will plug into.
+4. It is a contract other modules, services or teams code against (a module's published API, API clients, published event schemas).
+5. It is an extension point others plug into.
 
 An interface is **not justified** when:
-- there is one implementation and no foreseeable second (the `FooService` + `FooServiceImpl` default);
+- there is one implementation and no boundary to protect (the `FooService` + `FooServiceImpl` default); extract the interface when a second implementation exists;
 - it exists only for mocking (Mockito mocks concrete classes; Spring proxies classes for transactions and AOP);
-- it sits inside one module with no boundary to protect;
 - it is a data holder (use records / value objects).
 
-When it is uncertain, ask the deciding question: "Is a second implementation of X expected within a year?", "Must the domain be testable without <DB/vendor> running?", "Will another service or team code against this?", "Is replacing <vendor> a real possibility or theoretical?"
+When it is uncertain, ask the deciding question: "Must the domain be testable without <DB/vendor> running?", "Will another service or team code against this?"
 
 ## Gate: no code before approval
 - **G1.** No agent writes, generates or scaffolds code, build files, configuration for running software, or project skeletons until the user has approved the architecture and `docs/architecture/APPROVAL.md` says **Status: APPROVED**. Sketches of interface signatures inside design documents are allowed.
@@ -97,10 +96,10 @@ When it is uncertain, ask the deciding question: "Is a second implementation of 
 - **G4.** After approval, code is written only for CREATED services, only inside agreed contracts, never in a "do not build yet" area, starting with contract tests and domain logic (I4). Changing an agreed contract or boundary needs a refactor session and a new approval for the services affected.
 
 ## Talking to the user
-- **U1.** Plain language. Explain any technical term in one short line or don't use it. The user decides on business meaning, not on jargon.
+- **U1.** Plain language. Explain any technical term in one short line or don't use it. The user decides on business meaning, not on jargon. When the user's own instructions (`CLAUDE.md`, `AGENTS.md` or `.github/copilot-instructions.md`) set another register, use theirs.
 - **U2.** Each question offers options with their consequence, a recommendation first, and says whether it is a one-way door.
 - **U3.** If a free-text answer changes scope or direction, stop, restate the new understanding in plain words, and get confirmation before any agent continues.
-- **U4.** Show, don't only tell. **The diagram is the summary:** every checkpoint opens with the architecture diagram (once it exists), then the diagrams changed in that step, then a short summary in **plain language**. The **technical** summary lives in the step's file (each diagram file opens with its Technical and Plainly lines); the checkpoint gives its path instead of repeating it. Every checkpoint includes the diagrams for what is being decided, in Mermaid, each with every element marked **confirmed by the user** / **agent decision, not confirmed** / **pending** (use the classDefs in `docs/architecture/kit/templates/diagrams.md`). Required diagrams: **user flow** (from Checkpoint 1), **architecture** (from Checkpoint 2), a **sequence diagram for every user-flow decision before the user decides it**, and the **software design model** (classes, ports, state machines) per service from the implementation phase. Diagrams must match the contracts; a diagram that disagrees with a contract is a defect. Each diagram has one owner (see `docs/architecture/kit/templates/diagrams.md`), who updates it under T6.
+- **U4.** Show, don't only tell. **The diagram is the summary:** every checkpoint opens with the architecture diagram (once it exists), then the diagrams changed in that step, then a short summary in **plain language**, or in the register the user's instructions set (U1). The **technical** summary lives in the step's file (each diagram file opens with its Technical and Plainly lines); the checkpoint gives its path instead of repeating it. Every checkpoint includes the diagrams for what is being decided, in Mermaid, each with every element marked **confirmed by the user** / **agent decision, not confirmed** / **pending** (use the classDefs in `docs/architecture/kit/templates/diagrams.md`). Required diagrams: **user flow** (from Checkpoint 1), **architecture** (from Checkpoint 2), a **sequence diagram for every user-flow decision before the user decides it**, and the **software design model** (classes, ports, state machines) per service from the implementation phase. Diagrams must match the contracts; a diagram that disagrees with a contract is a defect. Each diagram has one owner (see `docs/architecture/kit/templates/diagrams.md`), who updates it under T6.
 
 ## Decision record format
 
