@@ -9,7 +9,7 @@ _Orchestrator: load the `blueprint` skill before any step, also after a context 
 - **Pace:** slow | routed
 - **Runs:** 1 | 2 | 3 | 4
 - **Scale:** business | personal
-- **Kit version:** Blueprint 2.7
+- **Kit version:** Blueprint 2.8
 - **Product brief:** confirmed YYYY-MM-DD | draft | changed (direction change NNN)
 
 ## Services

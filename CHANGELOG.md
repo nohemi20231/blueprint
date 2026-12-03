@@ -2,6 +2,19 @@
 
 Each version came from a lesson in a real design session.
 
+## 2.8 - Rulebook agrees with the coding skills
+The kit's `RULEBOOK.md` and one template change, so a record made with 2.7 gets the new kit on resume (its `kit/VERSION` names the older Blueprint). Two agents follow the new T3.
+
+| Change | Why |
+|---|---|
+| I2: an interface needs several implementations that exist now, in code or required by the current change; "realistically planned", the within-a-year question and the vendor-replacement question are gone. A strategy or handler that replaces a conditional counts as several implementations; one implementation with no boundary to protect is not justified | B6 forbids ports for a future use with no second instance, and the `software-design` interface rubric says the same; the old item 1 allowed them. A port is justified by keeping the domain independent (item 2), not by how likely a replacement is |
+| T3: a refactor needs a concrete new ask the design cannot take cheaply, or a rule broken in the code or design the change touches; clean-up of code a change already touches needs no refactor session. `refactor-reviewer` and `service-owner` check the new T3 | The `refactor-proposal` skill justifies a refactor by an ask; T3 allowed any measurable debt |
+| SC-6: every PR gets its design map; the full process adds agents, an ADR, contract logs and decision-log rows | The `pr-design-map` skill puts a map on every PR; SC-6 kept it for the full process only |
+| U1, U4 and the checkpoint rule: the user's own instructions (`CLAUDE.md`, `AGENTS.md` or `.github/copilot-instructions.md`) set the register; plain language stays the default | A user whose instructions ask for a technical register got plain-language checkpoints |
+| Also in the new kit, merged since 2.7.2 without a version: SC-1 counts a cited page only once it was read, and `templates/open-items.md` has a `Closes when` column | A 2.7 record never received them, because the kit version did not change |
+
+Not verified in a real design yet.
+
 ## 2.7.2 - Verdict files
 Skill text only; the kit and the agents are unchanged, so a record made with 2.7 needs nothing.
 
