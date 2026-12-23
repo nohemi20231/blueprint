@@ -18,13 +18,13 @@ The product brief (volumes, pilot size, pricing ideas), the service map or desig
 
 ## How to work
 1. Model one typical transaction end to end (for example: one customer order) and list every paid component it touches - model tokens, speech minutes, payment fees, messaging, hosting share, hardware amortization.
-2. Use current public prices with source URLs and the date checked. If a price is not public, give a range and label it an estimate.
+2. Use current public prices with source URLs and the date checked. Add the source's own date or version, labelled with its kind: `from <date>` (takes effect), `updated <date>` (last changed) or `version <name>`. Look for it on the source, and write `not stated` only when the source gives none. If a price is not public, give a range and label it an estimate.
 3. Give low / expected / high per transaction, then per site per month at the pilot volume and at 10x.
 4. Show which design choices move cost the most, and any option that cuts cost without hurting the success measure.
 5. Never invent volumes: use the user's numbers or state the assumption plainly.
 
 ## Report (write it to your file; max ~600 words)
-1. **Cost per transaction** table - component · unit price (source, date) · units · low / expected / high.
+1. **Cost per transaction** table - component · unit price (source, date checked, own date or version) · units · low / expected / high.
 2. **Per site per month** at pilot volume and at 10x, plus one-time costs (hardware, setup).
 3. **Break-even** - what the user must charge per transaction or per site per month, with the main assumptions.
 4. **Cost drivers and options** - the 3 choices that change cost most, with the trade-off for each.
