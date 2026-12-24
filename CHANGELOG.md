@@ -8,6 +8,7 @@ One agent and skill text; the kit is unchanged, so a record made with 2.8 needs 
 | Change | Why |
 |---|---|
 | The gatekeeper has a fifth check, DESIGN CHECK, run with the SCOPE CHECK on a slice proposal. It reads the `software-design`, `software-architecture`, `refactor-proposal` and `clean-code` skills and answers SOUND or NEEDS WORK, each finding with the rule it breaks | Only the author judged how a slice was designed: the scope check asks where an item comes from, and the QA compares the code with the approved design. A class name nobody but its author understood passed both and was caught by the owner |
+| The scope check keeps a refactor that a sourced item needs, by a named rule of a design skill; over the slice cap it becomes its own slice, never a parked item. Inside one service it needs no refactor session | Such a refactor has no source of its own, so the scope check would have cut what the design check asks for |
 | Diff size counts for nothing in that check | A small diff is often one more branch, which `refactor-proposal` and `clean-code` rule out |
 
 Not verified in a real design yet.

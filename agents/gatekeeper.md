@@ -75,7 +75,7 @@ Inputs: the file to check and the project's `docs/parked.md`. Read the rulebook'
 
 For each scope item, verify from the files:
 - it has an SC-1 source: the user's own words (a quote, or a decision id that quotes them), a cited production failure that would hit this deployment, or a cited law, carrier or platform rule that applies to this deployment. A requirement id, a review's own suggestion, or "the user did not object" is not a source;
-- a refactor that a sourced item needs, by a named rule of `refactor-proposal` or `clean-code`, has that item's source: KEEP. Over the slice cap it becomes its own slice before the feature, never a parked item;
+- a refactor that a sourced item needs, by a named rule of the four design skills (see DESIGN CHECK), has that item's source: KEEP. Over the slice cap it becomes its own slice before the feature, never a parked item;
 - for a compliance or operator finding: who it protects, and whether a manual command already covers it (SC-2);
 - the review budget (SC-3) and the slice cap (SC-4: about 500 production lines, at most 5 technical defaults) hold;
 - each question to the user is on the ask-list (SC-7); any other question is a decision the proposal should make itself.
