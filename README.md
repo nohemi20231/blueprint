@@ -70,7 +70,7 @@ With the `pr-design-map` skill installed, each checkpoint is also built as one p
 | `cost-analyst` | Cost per transaction and break-even, with dated prices | sonnet |
 | `operator-advocate` | Real-world fit for the business, its staff and customers | sonnet |
 | `refactor-reviewer` | Neutral judge of refactors and direction changes | opus |
-| `gatekeeper` | Scope check, creation checks, the approval gate, the final summary | opus |
+| `gatekeeper` | Scope check, design check per slice, creation checks, the approval gate, the final summary | opus |
 | `scribe` | Keeps open items, the decision index and risks; audits the state file | haiku |
 
 Skills: `blueprint` (the orchestrator, runs in your main session) and `design-rulebook` (the rules every agent loads).

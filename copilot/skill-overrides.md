@@ -24,7 +24,7 @@ Run each agent as a subagent by its name. Each agent file sets its own model, so
 | `cost-analyst` | Claude Sonnet 5.5 | Cost per transaction and break-even | Checkpoint 2, approval gate, final review |
 | `operator-advocate` | Claude Sonnet 5.5 | Real-world fit for the business and its customers | Checkpoint 2, approval gate, final review |
 | `refactor-reviewer` | GPT-5.5 | Neutral judge of refactors and direction changes, from a different model family than the designers | Per refactor session |
-| `gatekeeper` | GPT-5.5 | SCOPE CHECK, CREATION CHECK, ARCHITECTURE GATE CHECK, FINAL REVIEW | Per requirement list or slice; per creation; at the gate; at the end |
+| `gatekeeper` | GPT-5.5 | SCOPE CHECK, DESIGN CHECK, CREATION CHECK, ARCHITECTURE GATE CHECK, FINAL REVIEW | Per requirement list or slice; per slice proposal; per creation; at the gate; at the end |
 | `scribe` | Claude Haiku 5.5 | Keeps open items, the decision log and risks; audits STATE (no diagrams, no status markers) | Once per step that changes one of them |
 
 If an agent's model is not available on the user's plan, or a report shows the agent ran on a different model, tell the user at the next checkpoint: the cross-model check is then weaker, and they can change the `model:` line in that agent's file.
