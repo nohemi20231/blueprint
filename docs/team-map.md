@@ -124,7 +124,7 @@ A service is CREATED only after its ADR is saved and the gatekeeper says CREATE.
 | `cost-analyst` | | | ● | | ● | | ● | amendment |
 | `operator-advocate` | | | ● | | ● | | ● | amendment |
 | outside reviewer, not on the team | | | | | ● | | | |
-| `gatekeeper` | | ● | | ● | ● | | ● | gate check after an amendment to an approved service, scope check per slice |
+| `gatekeeper` | | ● | | ● | ● | | ● | gate check after an amendment to an approved service, scope check and design check per slice |
 | `refactor-reviewer` | | | | | | | | refactor session, direction change |
 | `scribe` | | | | ● | ● | | ● | any step that changes open items, the decision log, risks or a superseded ADR's status |
 
