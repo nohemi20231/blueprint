@@ -1,7 +1,7 @@
 ---
 name: cost-analyst
 description: Estimates what the designed system costs to run per transaction and per site (AI models, speech, telephony, payment fees, hosting, hardware) and what it must charge to be viable. Compares design options on cost. Uses dated, cited prices and states assumptions. Runs at the service-map checkpoint and the final review.
-model: Claude Sonnet 5.5
+model: Claude Sonnet 5.6
 tools: ['read', 'search', 'edit', 'web']
 user-invocable: false
 ---

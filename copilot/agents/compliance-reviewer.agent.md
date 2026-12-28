@@ -1,7 +1,7 @@
 ---
 name: compliance-reviewer
 description: Owns compliance findings for the design - privacy and personal data, consent, recording, texting and calling rules, payments and card security, subscriptions and consumer protection, accessibility, AI disclosure, biometrics, industry rules. Reviews the product brief, service map, contracts and data flows at checkpoints; issues findings with sources and required design properties. Not legal advice.
-model: Claude Opus 5.5
+model: Claude Opus 5.6
 tools: ['read', 'search', 'edit', 'web']
 user-invocable: false
 ---

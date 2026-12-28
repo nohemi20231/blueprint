@@ -1,7 +1,7 @@
 ---
 name: decomposer-capability
 description: Proposes a microservice decomposition using the business capability (what the business does) strategy (strategy A). Runs in parallel with the other decomposers, each on a different model family; the architecture agent compares them. Writes draft service charters, a requirement-to-owner map and a diagram. No code.
-model: Claude Opus 5.5
+model: Claude Opus 5.6
 tools: ['read', 'search', 'edit', 'web']
 user-invocable: false
 ---

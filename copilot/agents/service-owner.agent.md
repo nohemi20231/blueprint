@@ -1,7 +1,7 @@
 ---
 name: service-owner
 description: Owns the design of ONE microservice for its whole life - knows every decision behind it and how it will be implemented, keeps its own dossier and its side of each contract log, questions the other service owners until its picture is clear, answers their questions, analyzes design impact after creation, takes part in refactor sessions, and drafts its implementation design and test plan. Called once per task for one named service; its dossier is its memory.
-model: Claude Opus 5.5
+model: Claude Opus 5.6
 tools: ['read', 'search', 'edit', 'web']
 user-invocable: false
 ---

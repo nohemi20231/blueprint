@@ -23,13 +23,13 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "copilot"
 
 MODELS = {
-    "product-framer": "Claude Opus 5.5",
-    "scout": "Claude Sonnet 5.5",
-    "architecture-agent": "Claude Opus 5.5",
-    "service-owner": "Claude Opus 5.5",
-    "compliance-reviewer": "Claude Opus 5.5",
-    "cost-analyst": "Claude Sonnet 5.5",
-    "operator-advocate": "Claude Sonnet 5.5",
+    "product-framer": "Claude Opus 5.6",
+    "scout": "Claude Sonnet 5.6",
+    "architecture-agent": "Claude Opus 5.6",
+    "service-owner": "Claude Opus 5.6",
+    "compliance-reviewer": "Claude Opus 5.6",
+    "cost-analyst": "Claude Sonnet 5.6",
+    "operator-advocate": "Claude Sonnet 5.6",
     "refactor-reviewer": "GPT-5.5",
     "gatekeeper": "GPT-5.5",
     "scribe": "Claude Haiku 5.5",
@@ -37,7 +37,7 @@ MODELS = {
 
 # One Copilot agent per strategy, each on a different model family.
 DECOMPOSERS = [
-    ("decomposer-capability", "A", "A. Business capability", "Claude Opus 5.5",
+    ("decomposer-capability", "A", "A. Business capability", "Claude Opus 5.6",
      "business capability (what the business does)"),
     ("decomposer-context", "B", "B. Bounded context / subdomain", "GPT-5.5",
      "bounded context / subdomain (where the language and rules change)"),

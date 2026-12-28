@@ -13,16 +13,16 @@ Run each agent as a subagent by its name. Each agent file sets its own model, so
 
 | Agent | Model | Role | When |
 |---|---|---|---|
-| `product-framer` | Claude Opus 5.5 | Confirms what the product is, in the user's words | First; again on any direction change |
-| `scout` | Claude Sonnet 5.5 | Production risks, market, existing systems, with sources | After the brief is confirmed; again on direction change or new territory |
-| `decomposer-capability` | Claude Opus 5.5 | Service split by business capability (strategy A) | Phase 3, in parallel with the others for the current `runs` |
+| `product-framer` | Claude Opus 5.6 | Confirms what the product is, in the user's words | First; again on any direction change |
+| `scout` | Claude Sonnet 5.6 | Production risks, market, existing systems, with sources | After the brief is confirmed; again on direction change or new territory |
+| `decomposer-capability` | Claude Opus 5.6 | Service split by business capability (strategy A) | Phase 3, in parallel with the others for the current `runs` |
 | `decomposer-context` | GPT-5.5 | Service split by bounded context (strategy B) | Phase 3, in parallel |
 | `decomposer-data` | Gemini 3.8 Flash | Service split by data ownership and consistency (strategy C) | Phase 3, in parallel |
-| `architecture-agent` | Claude Opus 5.5 | Decides the service map, boundaries, cross-cutting owners and cross-service flows; owns the architecture and sequence diagrams | From Phase 3 to the end |
-| `service-owner` | Claude Opus 5.5 | Owns one service end to end; its dossier is its memory | One call per task, always naming the service |
-| `compliance-reviewer` | Claude Opus 5.5 | Owns compliance findings (not legal advice) | Obligations at Checkpoint 2; full review at the approval gate; changes at the final review |
-| `cost-analyst` | Claude Sonnet 5.5 | Cost per transaction and break-even | Checkpoint 2, approval gate, final review |
-| `operator-advocate` | Claude Sonnet 5.5 | Real-world fit for the business and its customers | Checkpoint 2, approval gate, final review |
+| `architecture-agent` | Claude Opus 5.6 | Decides the service map, boundaries, cross-cutting owners and cross-service flows; owns the architecture and sequence diagrams | From Phase 3 to the end |
+| `service-owner` | Claude Opus 5.6 | Owns one service end to end; its dossier is its memory | One call per task, always naming the service |
+| `compliance-reviewer` | Claude Opus 5.6 | Owns compliance findings (not legal advice) | Obligations at Checkpoint 2; full review at the approval gate; changes at the final review |
+| `cost-analyst` | Claude Sonnet 5.6 | Cost per transaction and break-even | Checkpoint 2, approval gate, final review |
+| `operator-advocate` | Claude Sonnet 5.6 | Real-world fit for the business and its customers | Checkpoint 2, approval gate, final review |
 | `refactor-reviewer` | GPT-5.5 | Neutral judge of refactors and direction changes, from a different model family than the designers | Per refactor session |
 | `gatekeeper` | GPT-5.5 | SCOPE CHECK, DESIGN CHECK, CREATION CHECK, ARCHITECTURE GATE CHECK, FINAL REVIEW | Per requirement list or slice; per slice proposal; per creation; at the gate; at the end |
 | `scribe` | Claude Haiku 5.5 | Keeps open items, the decision log and risks; audits STATE (no diagrams, no status markers) | Once per step that changes one of them |

@@ -39,16 +39,16 @@ To update, run the install command again.
 
 | Agent | Model | Role |
 |---|---|---|
-| `product-framer` | Claude Opus 5.5 | Confirms what the product is, in your words; owns the customer user flow |
-| `scout` | Claude Sonnet 5.5 | Production risks, market and competitors, existing systems, with sources |
-| `decomposer-capability` | Claude Opus 5.5 | Service split by business capability |
+| `product-framer` | Claude Opus 5.6 | Confirms what the product is, in your words; owns the customer user flow |
+| `scout` | Claude Sonnet 5.6 | Production risks, market and competitors, existing systems, with sources |
+| `decomposer-capability` | Claude Opus 5.6 | Service split by business capability |
 | `decomposer-context` | GPT-5.5 | Service split by bounded context |
 | `decomposer-data` | Gemini 3.8 Flash | Service split by data ownership and consistency |
-| `architecture-agent` | Claude Opus 5.5 | Decides the service map, boundaries, shared-area owners and cross-service flows |
-| `service-owner` | Claude Opus 5.5 | Owns one service end to end; called once per task, its dossier is its memory |
-| `compliance-reviewer` | Claude Opus 5.5 | Compliance findings (not legal advice) |
-| `cost-analyst` | Claude Sonnet 5.5 | Cost per transaction and break-even |
-| `operator-advocate` | Claude Sonnet 5.5 | Real-world fit for the business, its staff and customers |
+| `architecture-agent` | Claude Opus 5.6 | Decides the service map, boundaries, shared-area owners and cross-service flows |
+| `service-owner` | Claude Opus 5.6 | Owns one service end to end; called once per task, its dossier is its memory |
+| `compliance-reviewer` | Claude Opus 5.6 | Compliance findings (not legal advice) |
+| `cost-analyst` | Claude Sonnet 5.6 | Cost per transaction and break-even |
+| `operator-advocate` | Claude Sonnet 5.6 | Real-world fit for the business, its staff and customers |
 | `refactor-reviewer` | GPT-5.5 | Neutral judge of refactors and direction changes |
 | `gatekeeper` | GPT-5.5 | Scope check, design check, creation checks, the approval gate, the final summary |
 | `scribe` | Claude Haiku 5.5 | Keeps open items, the decision index and risks; audits the state file |
