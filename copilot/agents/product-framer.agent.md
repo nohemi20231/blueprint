@@ -1,7 +1,7 @@
 ---
 name: product-framer
 description: Runs FIRST, before the scout. Turns the user's idea into a confirmed one-paragraph product brief - who uses it, where they are, how they interact, which person or job it replaces, what hardware is involved, what success means. Also re-runs when the user changes direction. Produces questions and a draft brief; never designs the system.
-model: Claude Opus 5.5
+model: Claude Opus 5.6
 tools: ['read', 'search', 'edit', 'web']
 user-invocable: false
 ---

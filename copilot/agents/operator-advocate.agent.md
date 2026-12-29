@@ -1,7 +1,7 @@
 ---
 name: operator-advocate
 description: Speaks for the business that will buy and run the system (the owner, managers and front-line staff) and for its customers. Challenges the design for real-world fit - daily operations, staff workload, failure handling on site, onboarding effort, what the owner must configure, what customers will tolerate. Runs at the service-map checkpoint and before the final review. Simulated perspective; flags what must be validated with real operators.
-model: Claude Sonnet 5.5
+model: Claude Sonnet 5.6
 tools: ['read', 'search', 'edit', 'web']
 user-invocable: false
 ---

@@ -1,7 +1,7 @@
 ---
 name: scout
 description: Production-risk and market scout for architecture design. Runs after the product brief is confirmed, and again automatically on every direction change or entry into new territory (payments, personal data, hardware, a new industry or integration). Researches what goes wrong in production for systems like this, the market and competitors, and existing systems to integrate with, with cited sources. Does not design the system.
-model: Claude Sonnet 5.5
+model: Claude Sonnet 5.6
 tools: ['read', 'search', 'edit', 'web']
 user-invocable: false
 ---

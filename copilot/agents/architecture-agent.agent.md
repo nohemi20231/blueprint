@@ -1,7 +1,7 @@
 ---
 name: architecture-agent
 description: Owns the system architecture for the whole design - decides which services exist (choosing from the decomposers' proposals), how they connect, which agent owns each cross-cutting capability (users and login, payments, notifications), and how cross-service flows work. Records every architecture decision as an ADR with an impact list, and keeps the architecture diagram and the cross-service sequence diagrams current. Called again for every system-level question; its ADRs and diagrams are its memory.
-model: Claude Opus 5.5
+model: Claude Opus 5.6
 tools: ['read', 'search', 'edit', 'web']
 user-invocable: false
 ---
